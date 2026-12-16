@@ -1,16 +1,32 @@
 {
+
   "name": "ben-nuoc-multiplayer",
+
   "version": "1.0.0",
+
   "private": true,
+
   "description": "Game cau ca multiplayer toi da 7 nguoi choi, Node.js va Socket.IO",
+
   "main": "server.js",
+
   "scripts": {
+
     "start": "node server.js",
+
     "dev": "node server.js"
+
   },
+
   "engines": { "node": ">=20" },
+
   "dependencies": {
+
     "express": "^4.21.2",
+
     "socket.io": "^4.8.1"
+
   }
+
 }
+
