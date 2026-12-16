@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bến Nước - Hội Anh Em Câu Cá</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div><div class="eyebrow">HỘI ANH EM • HỒ ONLINE</div><h1>🎣 BẾN NƯỚC</h1></div>
+    <div class="status"><span class="dot"></span><span id="connection">Đang kết nối...</span><b id="playerCount">0/7</b></div>
+  </header>
+  <section id="joinScreen" class="join-screen">
+    <div class="join-card">
+      <div class="big-emoji">🛶</div><h2>Nhập hội câu cá</h2>
+      <p>Gặp anh em ở bến nước. Câu cá, tranh điểm và quậy tưng hồ!</p>
+      <input id="nameInput" maxlength="16" placeholder="Tên của bạn" value="Cần thủ mới">
+      <button id="joinBtn" class="primary">VÀO HỒ NGAY</button>
+      <small>Tối đa 7 người trong một hồ • Không cần đăng ký</small>
+    </div>
+  </section>
+  <main id="game" class="game hidden">
+    <div class="eventbar"><span>📢 SỰ KIỆN</span><strong id="eventText">Trời đẹp, cá đang ăn!</strong></div>
+    <div class="scene-wrap">
+      <canvas id="scene" width="860" height="650"></canvas>
+      <div class="scene-hint">WASD / phím mũi tên để di chuyển • Điện thoại: dùng nút điều hướng</div>
+    </div>
+    <div class="panels">
+      <section class="panel controls">
+        <h3>🎣 ĐỒ NGHỀ</h3>
+        <div class="action-grid">
+          <button id="castBtn" class="primary">🎣 Thả cần</button>
+          <button id="reelBtn" class="reel">⬆ Kéo cá</button>
+          <button data-action="tea">🍵 Chè xanh <small id="teaCount">3</small></button>
+          <button data-action="cigarette">🚬 Thuốc lá <small id="cigCount">2</small></button>
+          <button data-action="splash">💦 Tạt nước</button>
+          <button data-action="slipper">🩴 Ném dép</button>
+          <button data-action="rod">🥢 Vung cần</button>
+          <button data-action="steal">🪝 Cướp cá</button>
+        </div>
+        <div id="hookStatus" class="hook-status">Bạn chưa thả câu.</div>
+        <div class="meter"><span id="progress"></span></div>
+        <div class="meter-label"><span>Tiến độ kéo cá</span><span id="progressText">0%</span></div>
+        <div class="meter tension"><span id="tension"></span></div>
+        <div class="meter-label"><span>Độ căng dây (đừng để đỏ!)</span><span id="tensionText">0%</span></div>
+        <div class="mobile-pad">
+          <button data-move="0,-1">▲</button>
+          <div><button data-move="-1,0">◀</button><button data-move="0,1">▼</button><button data-move="1,0">▶</button></div>
+        </div>
+      </section>
+      <section class="panel leaderboard">
+        <h3>🏆 BẢNG XẾP HẠNG</h3><div id="playersList"></div>
+        <div class="legend">Danh hiệu thay đổi theo điểm câu cá.</div>
+      </section>
+      <section class="panel chat-panel">
+        <h3>💬 BẾN NƯỚC TÁM CHUYỆN</h3>
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="100" placeholder="Nói gì với anh em..."><button>Gửi</button></form>
+        <div id="feed" class="feed"></div>
+      </section>
+    </div>
+    <footer>Ván chơi vui vẻ • Đừng để đứt dây, mất cá và mất tình anh em 😄</footer>
+  </main>
+</div>
+<script src="/socket.io/socket.io.js"></script><script src="game.js"></script>
+</body></html>
